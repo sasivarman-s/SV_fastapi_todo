@@ -8,6 +8,8 @@ Base.metadata.create_all(bind = engine)
 
 app = FastAPI()
 
+st = "Server is alive"
+
 # dependency for db session
 def get_db():
     db = SessionLocal()
@@ -20,7 +22,7 @@ def get_db():
 # / endpoint
 @app.get("/")
 def index():
-    return {"message" : "Api is running.."}        
+    return  st
 
 # post route create TODO
 @app.post("/todos",response_model=TodoSchema)
